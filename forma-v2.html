@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA — Рекламное агентство полного цикла</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#C9A84C;--gold2:#E8C97A;--gold3:rgba(201,168,76,0.15);--bg:#080808;--bg2:#0E0E0E;--bg3:#141414;--text:#F0EBE0;--muted:#6A6560;--border:rgba(201,168,76,0.12)}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none}
+#cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,168,76,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;border-bottom:1px solid var(--border);background:rgba(8,8,8,0.85);backdrop-filter:blur(20px)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:6px;color:var(--gold);display:flex;align-items:center;gap:3px}
+.logo-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;margin-bottom:2px}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:10px;letter-spacing:3px;text-transform:uppercase;transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-btn{padding:10px 28px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;cursor:none;transition:all 0.3s}
+.nav-btn:hover{background:var(--gold);color:#080808}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 56px}
+.hero-glow{position:absolute;right:-200px;top:50%;transform:translateY(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(201,168,76,0.07) 0%,transparent 65%);pointer-events:none}
+.hero-glow2{position:absolute;left:-100px;bottom:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,0.04) 0%,transparent 65%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+.hero-eyebrow-line{width:48px;height:1px;background:var(--gold)}
+.hero-eyebrow-text{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(60px,9vw,120px);font-weight:300;line-height:0.92;letter-spacing:-2px;margin-bottom:40px}
+.hero-title .line{overflow:hidden;display:block}
+.hero-title .word{display:inline-block;animation:slideUp 1s cubic-bezier(0.16,1,0.3,1) both}
+.hero-title .word:nth-child(2){animation-delay:0.1s}
+.hero-title em{color:var(--gold);font-style:italic}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.hero-sub{max-width:460px;color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:52px;animation:fadeIn 1s 0.4s both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-actions{display:flex;gap:20px;align-items:center;animation:fadeIn 1s 0.6s both}
+.btn-main{padding:16px 48px;background:var(--gold);color:#080808;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:600;border:none;cursor:none;transition:all 0.3s;position:relative;overflow:hidden}
+.btn-main::before{content:'';position:absolute;inset:0;background:var(--gold2);transform:translateX(-100%);transition:transform 0.4s}
+.btn-main:hover::before{transform:translateX(0)}
+.btn-main span{position:relative}
+.btn-line{padding:16px 48px;background:transparent;color:var(--muted);font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;border:1px solid rgba(255,255,255,0.1);cursor:none;transition:all 0.3s}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{position:absolute;bottom:40px;left:56px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:3px;text-transform:uppercase;animation:fadeIn 1s 1s both}
+.scroll-line{width:40px;height:1px;background:var(--muted);position:relative;overflow:hidden}
+.scroll-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);animation:scrollAnim 2s 1.5s infinite}
+@keyframes scrollAnim{0%{left:-100%}100%{left:100%}}
+.hero-counter{position:absolute;right:56px;bottom:40px;display:flex;gap:48px;animation:fadeIn 1s 0.8s both}
+.counter-item{text-align:right}
+.counter-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--gold);line-height:1}
+.counter-label{font-size:9px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.marquee-wrap{padding:28px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marquee 20s linear infinite}
+.marquee-item{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:var(--muted);padding:0 32px;display:flex;align-items:center;gap:32px}
+.marquee-item .dot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.about{padding:120px 56px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;border-bottom:1px solid var(--border)}
+.about-label{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.about-label::before{content:'';width:28px;height:1px;background:var(--gold)}
+.about h2{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,64px);font-weight:300;line-height:1.05;margin-bottom:28px}
+.about h2 em{color:var(--gold);font-style:italic}
+.about p{color:var(--muted);line-height:1.9;font-size:14px;margin-bottom:20px}
+.about-stat{padding:28px 32px;background:var(--bg3);border-left:2px solid transparent;transition:border-color 0.3s;display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.about-stat:hover{border-left-color:var(--gold)}
+.about-stat-label{font-size:12px;color:var(--muted);letter-spacing:1px}
+.about-stat-val{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--gold)}
+.services{padding:120px 56px;background:var(--bg2)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:72px}
+.sec-label{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--gold)}
+.sec-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,64px);font-weight:300;line-height:1.05}
+.sec-desc{max-width:340px;color:var(--muted);font-size:13px;line-height:1.8;text-align:right}
+.srv{padding:36px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:80px 1fr 1fr auto;gap:32px;align-items:center;cursor:none;transition:padding 0.4s}
+.srv:first-of-type{border-top:1px solid var(--border)}
+.srv:hover{padding-left:20px}
+.srv-num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--muted)}
+.srv-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300}
+.srv-tags{display:flex;flex-wrap:wrap;gap:8px}
+.srv-tag{padding:4px 12px;border:1px solid var(--border);font-size:9px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;transition:border-color 0.3s}
+.srv:hover .srv-tag{border-color:rgba(201,168,76,0.3);color:var(--gold)}
+.srv-arrow{font-size:22px;color:var(--muted);transition:all 0.3s}
+.srv:hover .srv-arrow{color:var(--gold);transform:rotate(-45deg)}
+.process{padding:120px 56px;border-bottom:1px solid var(--border)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:72px}
+.proc-item{padding:48px 32px;background:var(--bg3);position:relative;overflow:hidden;transition:background 0.4s}
+.proc-item:hover{background:#1A1714}
+.proc-num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:rgba(201,168,76,0.07);line-height:1;margin-bottom:32px;transition:color 0.4s}
+.proc-item:hover .proc-num{color:rgba(201,168,76,0.15)}
+.proc-icon{width:44px;height:44px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:18px;color:var(--gold);transition:border-color 0.4s}
+.proc-item:hover .proc-icon{border-color:var(--gold)}
+.proc-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:14px}
+.proc-desc{font-size:12px;color:var(--muted);line-height:1.8}
+.proc-line{position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width 0.5s}
+.proc-item:hover .proc-line{width:100%}
+.portfolio{padding:120px 56px;background:var(--bg2)}
+.port-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:72px}
+.port-card{background:var(--bg3);overflow:hidden;position:relative;cursor:none;display:flex;align-items:flex-end}
+.port-card:nth-child(1){grid-column:span 7;min-height:420px;background:#0D0C0A}
+.port-card:nth-child(2){grid-column:span 5;min-height:420px;background:#080C0D}
+.port-card:nth-child(3){grid-column:span 4;min-height:280px;background:#0D0A0C}
+.port-card:nth-child(4){grid-column:span 4;min-height:280px;background:#0A0D08}
+.port-card:nth-child(5){grid-column:span 4;min-height:280px;background:#0C0A0D}
+.port-bg-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,15vw,180px);color:rgba(255,255,255,0.02);user-select:none;letter-spacing:-4px}
+.port-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,rgba(8,8,8,0.2) 40%,transparent 70%);opacity:0.7;transition:opacity 0.4s}
+.port-card:hover .port-overlay{opacity:1}
+.port-info{position:relative;z-index:2;padding:28px 32px;width:100%}
+.port-cat{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.port-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300}
+.port-hover{position:absolute;top:20px;right:20px;width:40px;height:40px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;opacity:0;transform:scale(0.7);transition:all 0.3s;z-index:3}
+.port-card:hover .port-hover{opacity:1;transform:scale(1)}
+.testi{padding:120px 56px;border-bottom:1px solid var(--border);overflow:hidden}
+.testi-track{display:flex;gap:3px;margin-top:72px}
+.testi-card{flex:0 0 calc(33.333% - 2px);background:var(--bg3);padding:48px 40px;position:relative;transition:background 0.4s}
+.testi-card:hover{background:#161412}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--gold);opacity:0.2;line-height:0.7;margin-bottom:24px}
+.testi-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;line-height:1.7;color:var(--text);margin-bottom:32px;font-style:italic}
+.testi-author{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.testi-role{font-size:11px;color:rgba(201,168,76,0.6);margin-top:4px;letter-spacing:1px}
+.testi-line{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--gold),transparent);opacity:0;transition:opacity 0.4s}
+.testi-card:hover .testi-line{opacity:1}
+.cta{padding:140px 56px;text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.06) 0%,transparent 65%);pointer-events:none}
+.cta h2{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,96px);font-weight:300;line-height:1;margin-bottom:28px;position:relative}
+.cta h2 em{color:var(--gold);font-style:italic}
+.cta p{color:var(--muted);max-width:500px;margin:0 auto 52px;line-height:1.9;position:relative}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+.cta-email{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--gold);margin-top:40px;letter-spacing:1px;position:relative}
+footer{padding:40px 56px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px}
+.foot-tagline{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:6px}
+.foot-links{display:flex;gap:28px;justify-content:center}
+.foot-links a{text-decoration:none;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;transition:color 0.3s}
+.foot-links a:hover{color:var(--gold)}
+.foot-right{text-align:right;font-size:11px;color:var(--muted)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.rv.on{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-30px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.rv-l.on{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(30px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.rv-r.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<nav>
+  <div class="logo">FORMA<div class="logo-dot"></div></div>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#portfolio">Работы</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <button class="nav-btn">Начать проект</button>
+</nav>
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div><div class="hero-eyebrow-text">Рекламное агентство полного цикла</div></div>
+    <h1 class="hero-title">
+      <span class="line"><span class="word">Мы делаем</span></span>
+      <span class="line"><span class="word" style="animation-delay:0.08s"><em>всё.</em></span></span>
+      <span class="line"><span class="word" style="animation-delay:0.16s">Идеально.</span></span>
+    </h1>
+    <p class="hero-sub">Наружная реклама, брендинг, дизайн, производство, монтаж — и всё остальное, что нужно, чтобы ваш бизнес запомнили навсегда.</p>
+    <div class="hero-actions">
+      <button class="btn-main"><span>Обсудить проект</span></button>
+      <button class="btn-line" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Смотреть работы</button>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Прокрутить вниз</span></div>
+  <div class="hero-counter">
+    <div class="counter-item"><div class="counter-num">14+</div><div class="counter-label">Лет на рынке</div></div>
+    <div class="counter-item"><div class="counter-num">500+</div><div class="counter-label">Проектов</div></div>
+    <div class="counter-item"><div class="counter-num">99%</div><div class="counter-label">Довольных клиентов</div></div>
+  </div>
+</section>
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Наружная реклама<div class="dot"></div></div>
+    <div class="marquee-item">Брендинг<div class="dot"></div></div>
+    <div class="marquee-item">Дизайн<div class="dot"></div></div>
+    <div class="marquee-item">Производство<div class="dot"></div></div>
+    <div class="marquee-item">Монтаж<div class="dot"></div></div>
+    <div class="marquee-item">Вывески<div class="dot"></div></div>
+    <div class="marquee-item">Баннеры<div class="dot"></div></div>
+    <div class="marquee-item">Брендбук<div class="dot"></div></div>
+    <div class="marquee-item">Логотип<div class="dot"></div></div>
+    <div class="marquee-item">Оформление пространств<div class="dot"></div></div>
+    <div class="marquee-item">Наружная реклама<div class="dot"></div></div>
+    <div class="marquee-item">Брендинг<div class="dot"></div></div>
+    <div class="marquee-item">Дизайн<div class="dot"></div></div>
+    <div class="marquee-item">Производство<div class="dot"></div></div>
+    <div class="marquee-item">Монтаж<div class="dot"></div></div>
+    <div class="marquee-item">Вывески<div class="dot"></div></div>
+    <div class="marquee-item">Баннеры<div class="dot"></div></div>
+    <div class="marquee-item">Брендбук<div class="dot"></div></div>
+    <div class="marquee-item">Логотип<div class="dot"></div></div>
+    <div class="marquee-item">Оформление пространств<div class="dot"></div></div>
+  </div>
+</div>
+<section class="about rv" id="about">
+  <div class="rv-l">
+    <div class="about-label">О компании</div>
+    <h2>Ограничение —<br>полёт вашей <em>фантазии</em></h2>
+    <p>Мы не просто рекламное агентство. Мы партнёры, которые думают о вашем бизнесе так же серьёзно, как вы сами. Берёмся за любые задачи — от визитки до оформления целого квартала.</p>
+    <p>Собственное производство, опытная команда дизайнеров, монтажники с 10-летним стажем. Всё под одной крышей, всё под вашим контролем.</p>
+    <button class="btn-line" style="margin-top:12px">Познакомиться с командой →</button>
+  </div>
+  <div class="rv-r">
+    <div class="about-stat"><span class="about-stat-label">Проектов завершено</span><span class="about-stat-val">500+</span></div>
+    <div class="about-stat"><span class="about-stat-label">Городов присутствия</span><span class="about-stat-val">12</span></div>
+    <div class="about-stat"><span class="about-stat-label">Лет на рынке</span><span class="about-stat-val">14</span></div>
+    <div class="about-stat"><span class="about-stat-label">Часов в сутки</span><span class="about-stat-val">24</span></div>
+    <div class="about-stat"><span class="about-stat-label">Средний NPS клиентов</span><span class="about-stat-val">9.7</span></div>
+  </div>
+</section>
+<section class="services" id="services">
+  <div class="sec-head rv">
+    <div><div class="sec-label">Что мы делаем</div><h2 class="sec-h2">Услуги</h2></div>
+    <p class="sec-desc">От идеи до готового объекта — полный цикл без посредников и задержек</p>
+  </div>
+  <div class="srv rv"><div class="srv-num">01</div><div class="srv-name">Наружная реклама</div><div class="srv-tags"><span class="srv-tag">Баннеры</span><span class="srv-tag">Билборды</span><span class="srv-tag">Лайтбоксы</span><span class="srv-tag">Вывески</span><span class="srv-tag">Стенды</span></div><div class="srv-arrow">→</div></div>
+  <div class="srv rv"><div class="srv-num">02</div><div class="srv-name">Брендинг & Дизайн</div><div class="srv-tags"><span class="srv-tag">Логотип</span><span class="srv-tag">Брендбук</span><span class="srv-tag">Упаковка</span><span class="srv-tag">Полиграфия</span></div><div class="srv-arrow">→</div></div>
+  <div class="srv rv"><div class="srv-num">03</div><div class="srv-name">Оформление пространств</div><div class="srv-tags"><span class="srv-tag">Интерьер</span><span class="srv-tag">Витрины</span><span class="srv-tag">Выставки</span><span class="srv-tag">Офисы</span></div><div class="srv-arrow">→</div></div>
+  <div class="srv rv"><div class="srv-num">04</div><div class="srv-name">Производство & Монтаж</div><div class="srv-tags"><span class="srv-tag">Печать</span><span class="srv-tag">Фрезеровка</span><span class="srv-tag">Монтаж</span><span class="srv-tag">Гарантия</span></div><div class="srv-arrow">→</div></div>
+  <div class="srv rv"><div class="srv-num">05</div><div class="srv-name">Digital & Motion</div><div class="srv-tags"><span class="srv-tag">Видеоролики</span><span class="srv-tag">Анимация</span><span class="srv-tag">Соцсети</span><span class="srv-tag">Веб-дизайн</span></div><div class="srv-arrow">→</div></div>
+</section>
+<section class="process">
+  <div class="rv"><div class="sec-label">Как мы работаем</div><h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,64px);font-weight:300;line-height:1.05">Процесс</h2></div>
+  <div class="process-grid">
+    <div class="proc-item rv"><div class="proc-num">01</div><div class="proc-icon">◈</div><div class="proc-title">Брифинг</div><p class="proc-desc">Слушаем, задаём правильные вопросы, погружаемся в вашу задачу. Без этого — никуда.</p><div class="proc-line"></div></div>
+    <div class="proc-item rv" style="transition-delay:0.1s"><div class="proc-num">02</div><div class="proc-icon">◇</div><div class="proc-title">Концепция</div><p class="proc-desc">Разрабатываем несколько направлений. Вы выбираете — мы дорабатываем до идеала.</p><div class="proc-line"></div></div>
+    <div class="proc-item rv" style="transition-delay:0.2s"><div class="proc-num">03</div><div class="proc-icon">◆</div><div class="proc-title">Производство</div><p class="proc-desc">Собственный цех, контроль качества на каждом этапе. Никаких сюрпризов на финише.</p><div class="proc-line"></div></div>
+    <div class="proc-item rv" style="transition-delay:0.3s"><div class="proc-num">04</div><div class="proc-icon">○</div><div class="proc-title">Сдача</div><p class="proc-desc">Монтаж, согласование, финальный контроль. Работа сдана — вы довольны. Иначе не берём деньги.</p><div class="proc-line"></div></div>
+  </div>
+</section>
+<section class="portfolio" id="portfolio">
+  <div class="sec-head rv">
+    <div><div class="sec-label">Избранное</div><h2 class="sec-h2">Наши работы</h2></div>
+    <button class="btn-line">Все проекты →</button>
+  </div>
+  <div class="port-grid rv">
+    <div class="port-card"><div class="port-bg-text">A</div><div class="port-overlay"></div><div class="port-hover">↗</div><div class="port-info"><div class="port-cat">Брендинг · 2025</div><div class="port-name">Altair Restaurant Group</div></div></div>
+    <div class="port-card"><div class="port-bg-text">V</div><div class="port-overlay"></div><div class="port-hover">↗</div><div class="port-info"><div class="port-cat">Наружная реклама · 2024</div><div class="port-name">Vera Concept Store</div></div></div>
+    <div class="port-card"><div class="port-bg-text">M</div><div class="port-overlay"></div><div class="port-hover">↗</div><div class="port-info"><div class="port-cat">Брендбук · 2025</div><div class="port-name">Meridian Bank</div></div></div>
+    <div class="port-card"><div class="port-bg-text">P</div><div class="port-overlay"></div><div class="port-hover">↗</div><div class="port-info"><div class="port-cat">Оформление · 2024</div><div class="port-name">Primus Offices</div></div></div>
+    <div class="port-card"><div class="port-bg-text">S</div><div class="port-overlay"></div><div class="port-hover">↗</div><div class="port-info"><div class="port-cat">Реклама · 2026</div><div class="port-name">Stella Developers</div></div></div>
+  </div>
+</section>
+<section class="testi" id="reviews">
+  <div class="sec-head rv"><div><div class="sec-label">Отзывы</div><h2 class="sec-h2">Клиенты о нас</h2></div></div>
+  <div class="testi-track rv">
+    <div class="testi-card"><div class="testi-line"></div><div class="testi-quote">"</div><p class="testi-text">Они взялись за наш проект, когда все остальные говорили «это невозможно». Не только сделали — сделали лучше, чем мы сами представляли.</p><div class="testi-author">Александр Романов</div><div class="testi-role">CEO, Altair Group</div></div>
+    <div class="testi-card"><div class="testi-line"></div><div class="testi-quote">"</div><p class="testi-text">Работаем с FORMA уже 6 лет. Каждый раз — как первый раз: максимальное внимание, идеальный результат, ноль нервов с нашей стороны.</p><div class="testi-author">Ирина Ковалёва</div><div class="testi-role">Директор по маркетингу, Vera Retail</div></div>
+    <div class="testi-card"><div class="testi-line"></div><div class="testi-quote">"</div><p class="testi-text">Задача казалась безумной: оформить 3 этажа офиса за 10 дней. Справились за 8. Качество — на уровне международных стандартов.</p><div class="testi-author">Дмитрий Нечаев</div><div class="testi-role">Управляющий партнёр, Meridian</div></div>
+  </div>
+</section>
+<section class="cta" id="contact">
+  <div class="cta-glow"></div>
+  <h2 class="rv">Готовы создать<br><em>нечто великое?</em></h2>
+  <p class="rv">Расскажите нам о своей задаче. Мы предложим решение, которое превзойдёт ваши ожидания — и сделаем это бесплатно.</p>
+  <div class="cta-btns rv">
+    <button class="btn-main"><span>Оставить заявку</span></button>
+    <button class="btn-line">Наши контакты</button>
+  </div>
+  <div class="cta-email rv">hello@forma-agency.ru</div>
+</section>
+<footer>
+  <div><div class="logo" style="font-size:20px">FORMA<div class="logo-dot" style="width:5px;height:5px"></div></div><div class="foot-tagline">Ограничение — полёт вашей фантазии</div></div>
+  <div class="foot-links"><a href="#">Услуги</a><a href="#">Работы</a><a href="#">О нас</a><a href="#">Контакты</a></div>
+  <div class="foot-right"><div>© 2026 FORMA. Все права защищены</div><div style="margin-top:6px;color:rgba(106,101,96,0.6);font-size:10px">Рекламное агентство полного цикла</div></div>
+</footer>
+<script>
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'},80);
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      const delay=parseFloat(e.target.style.transitionDelay||0);
+      setTimeout(()=>e.target.classList.add('on'),delay*1000+i*60);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

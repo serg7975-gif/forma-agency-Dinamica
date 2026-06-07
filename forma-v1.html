@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA — Рекламное агентство</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #C9A84C; --gold-light: #E8C97A; --gold-dim: #7A6330;
+    --bg: #0A0A0A; --bg2: #111111; --bg3: #171717;
+    --text: #F5F0E8; --text-muted: #8A8278; --border: rgba(201,168,76,0.15);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; height: 70px; background: rgba(10,10,10,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+  .logo span { color: var(--text); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { padding: 9px 24px; border: 1px solid var(--gold); color: var(--gold); background: transparent; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+  .nav-cta:hover { background: var(--gold); color: var(--bg); }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 60px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 60%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.03) 0%, transparent 50%); }
+  .hero-tag { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; display: flex; align-items: center; gap: 16px; }
+  .hero-tag::before { content: ''; display: inline-block; width: 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(54px, 8vw, 100px); font-weight: 300; line-height: 1.0; letter-spacing: -1px; max-width: 780px; margin-bottom: 32px; }
+  h1 em { color: var(--gold); font-style: italic; }
+  .hero-desc { max-width: 440px; color: var(--text-muted); font-size: 14px; line-height: 1.8; margin-bottom: 48px; }
+  .hero-btns { display: flex; gap: 20px; align-items: center; }
+  .btn-primary { padding: 14px 40px; background: var(--gold); color: var(--bg); font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; border: none; cursor: pointer; font-weight: 500; transition: all 0.3s; }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost { padding: 14px 40px; background: transparent; color: var(--text-muted); font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all 0.3s; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats { position: absolute; right: 60px; bottom: 80px; display: flex; flex-direction: column; gap: 28px; text-align: right; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 300; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; }
+  .hero-divider { width: 1px; height: 60px; background: var(--border); align-self: center; margin: 0 auto; }
+  section { padding: 100px 60px; }
+  .section-tag { font-size: 10px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 16px; }
+  .section-tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); opacity: 0.5; }
+  h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 60px); font-weight: 300; line-height: 1.1; margin-bottom: 20px; }
+  .services { background: var(--bg2); }
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 60px; }
+  .service-card { background: var(--bg3); padding: 48px 40px; position: relative; overflow: hidden; transition: background 0.4s; }
+  .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.4s; }
+  .service-card:hover { background: #1A1A1A; }
+  .service-card:hover::after { width: 100%; }
+  .service-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: rgba(201,168,76,0.12); line-height: 1; margin-bottom: 24px; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; margin-bottom: 16px; }
+  .service-desc { color: var(--text-muted); font-size: 13px; line-height: 1.8; margin-bottom: 28px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 4px 12px; border: 1px solid var(--border); font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; }
+  .why { border-top: 1px solid var(--border); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; align-items: start; }
+  .why-text p { color: var(--text-muted); line-height: 1.9; margin-bottom: 24px; }
+  .why-items { display: flex; flex-direction: column; gap: 0; }
+  .why-item { padding: 24px 0; border-bottom: 1px solid var(--border); display: flex; gap: 20px; align-items: flex-start; }
+  .why-icon { width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 14px; }
+  .why-item-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .why-item-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .portfolio { background: var(--bg2); }
+  .portfolio-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2px; margin-top: 60px; }
+  .port-item { background: var(--bg3); position: relative; overflow: hidden; display: flex; align-items: flex-end; }
+  .port-item.tall { grid-row: span 2; }
+  .port-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 80px; font-weight: 300; opacity: 0.04; color: var(--gold); user-select: none; }
+  .port-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%); opacity: 0; transition: opacity 0.4s; }
+  .port-item:hover .port-overlay { opacity: 1; }
+  .port-info { position: relative; z-index: 2; padding: 28px; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .port-cat { font-size: 10px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+  .port-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; }
+  .cta-section { padding: 120px 60px; text-align: center; border-top: 1px solid var(--border); position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 400px; background: radial-gradient(ellipse, rgba(201,168,76,0.05) 0%, transparent 70%); pointer-events: none; }
+  .cta-section h2 { margin-bottom: 20px; }
+  .cta-section p { color: var(--text-muted); max-width: 480px; margin: 0 auto 40px; }
+  footer { padding: 40px 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 12px; color: var(--text-muted); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">FORMA<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#why">О нас</a></li>
+    <li><a href="#portfolio">Работы</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <button class="nav-cta">Связаться</button>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="reveal">
+    <div class="hero-tag">Рекламное агентство</div>
+    <h1>Мы создаём <em>образы,</em><br>которые не<br>забывают</h1>
+    <p class="hero-desc">Наружная реклама и брендинг полного цикла. От концепции до реализации — с вниманием к каждой детали.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Начать проект</button>
+      <button class="btn-ghost" onclick="document.querySelector('#portfolio').scrollIntoView({behavior:'smooth'})">Посмотреть работы</button>
+    </div>
+  </div>
+  <div class="hero-stats reveal">
+    <div><div class="stat-num">12+</div><div class="stat-label">лет опыта</div></div>
+    <div class="hero-divider"></div>
+    <div><div class="stat-num">340</div><div class="stat-label">проектов</div></div>
+    <div class="hero-divider"></div>
+    <div><div class="stat-num">98%</div><div class="stat-label">довольных клиентов</div></div>
+  </div>
+</section>
+<section class="services" id="services">
+  <div class="section-tag">Что мы делаем</div>
+  <h2 class="reveal">Полный спектр<br>рекламных решений</h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-title">Наружная реклама</div>
+      <p class="service-desc">Разрабатываем и производим баннеры, вывески, лайтбоксы и рекламные конструкции любого масштаба.</p>
+      <div class="service-tags"><span class="tag">Баннеры</span><span class="tag">Вывески</span><span class="tag">Лайтбоксы</span><span class="tag">Стенды</span><span class="tag">Билборды</span></div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-title">Брендинг & Дизайн</div>
+      <p class="service-desc">Создаём фирменный стиль, который говорит за вас. Логотип, брендбук, упаковка — единый образ вашего бизнеса.</p>
+      <div class="service-tags"><span class="tag">Логотип</span><span class="tag">Брендбук</span><span class="tag">Упаковка</span><span class="tag">Полиграфия</span></div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-title">Оформление пространств</div>
+      <p class="service-desc">Брендирование офисов, торговых точек и выставочных стендов.</p>
+      <div class="service-tags"><span class="tag">Интерьер</span><span class="tag">Витрины</span><span class="tag">Выставки</span></div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-title">Производство и монтаж</div>
+      <p class="service-desc">Собственное производство и опытная монтажная бригада. Контролируем качество на каждом этапе.</p>
+      <div class="service-tags"><span class="tag">Печать</span><span class="tag">Монтаж</span><span class="tag">Гарантия</span></div>
+    </div>
+  </div>
+</section>
+<section class="why" id="why">
+  <div class="section-tag">Почему мы</div>
+  <div class="why-grid">
+    <div class="why-text reveal">
+      <h2>Создаём больше,<br>чем рекламу</h2>
+      <p>Мы верим, что хорошая реклама — это не просто видимость. Это точное послание нужной аудитории в нужный момент.</p>
+      <p>За годы работы мы помогли сотням компаний выстроить сильный визуальный образ и добиться реальных результатов.</p>
+    </div>
+    <div class="why-items reveal">
+      <div class="why-item"><div class="why-icon">◆</div><div><div class="why-item-title">Собственное производство</div><div class="why-item-desc">Контролируем весь процесс — от дизайна до монтажа без посредников.</div></div></div>
+      <div class="why-item"><div class="why-icon">◈</div><div><div class="why-item-title">Сроки — это закон</div><div class="why-item-desc">Сдаём вовремя. Всегда. Это не обещание, это правило работы.</div></div></div>
+      <div class="why-item"><div class="why-icon">◇</div><div><div class="why-item-title">Индивидуальный подход</div><div class="why-item-desc">Каждый проект начинается с глубокого понимания вашего бизнеса.</div></div></div>
+      <div class="why-item"><div class="why-icon">○</div><div><div class="why-item-title">Гарантия качества</div><div class="why-item-desc">Даём гарантию на все работы и материалы.</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="portfolio" id="portfolio">
+  <div class="section-tag">Наши работы</div>
+  <h2 class="reveal">Избранные проекты</h2>
+  <div class="portfolio-grid reveal">
+    <div class="port-item tall" style="min-height:340px;background:#161410;"><div class="port-bg">А</div><div class="port-overlay"></div><div class="port-info"><div class="port-cat">Брендинг</div><div class="port-name">Altair Restaurant Group</div></div></div>
+    <div class="port-item" style="min-height:165px;background:#0F1410;"><div class="port-bg">В</div><div class="port-overlay"></div><div class="port-info"><div class="port-cat">Наружная реклама</div><div class="port-name">Vera Concept Store</div></div></div>
+    <div class="port-item" style="min-height:165px;background:#12100F;"><div class="port-bg">М</div><div class="port-overlay"></div><div class="port-info"><div class="port-cat">Брендинг</div><div class="port-name">Meridian Bank</div></div></div>
+    <div class="port-item" style="min-height:165px;background:#0E1212;"><div class="port-bg">П</div><div class="port-overlay"></div><div class="port-info"><div class="port-cat">Оформление</div><div class="port-name">Primus Offices</div></div></div>
+    <div class="port-item" style="min-height:165px;background:#121010;"><div class="port-bg">С</div><div class="port-overlay"></div><div class="port-info"><div class="port-cat">Наружная реклама</div><div class="port-name">Stella Developers</div></div></div>
+  </div>
+</section>
+<section class="cta-section" id="contact">
+  <div class="section-tag" style="justify-content:center">Начать проект</div>
+  <h2 class="reveal">Готовы создать<br><em class="serif" style="font-style:italic;color:var(--gold)">что-то особенное?</em></h2>
+  <p class="reveal">Расскажите нам о вашей задаче. Мы предложим решение и рассчитаем стоимость бесплатно.</p>
+  <div class="reveal" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <button class="btn-primary">Оставить заявку</button>
+    <button class="btn-ghost">Наши контакты</button>
+  </div>
+</section>
+<footer>
+  <div class="logo" style="font-size:16px">FORMA<span>.</span></div>
+  <p>© 2026 FORMA. Рекламное агентство</p>
+  <p>Все права защищены</p>
+</footer>
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>
